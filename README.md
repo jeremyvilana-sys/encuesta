@@ -1,16 +1,52 @@
-# React + Vite
+# Encuesta de la clase
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Laboratorio 1 de *Programación Integrativa de Componentes Web* (Unidad 2: React).
 
-Currently, two official plugins are available:
+Interfaz de la **Encuesta de la clase** con tres pantallas apiladas: Registro, Preguntas y Administración. Todavía no tiene estado, rutas ni eventos: los formularios se ven pero no guardan nada. El foco está en componentes, props, `children` y accesibilidad (`label` + `htmlFor`, `fieldset` + `legend`, `aria-describedby`).
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Requisitos
 
-## React Compiler
+- Node 22 LTS
+- npm 10 o superior
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Cómo ejecutarlo
 
-## Expanding the Oxlint configuration
+```bash
+git clone https://github.com/jeremyvilana-sys/encuesta.git
+cd encuesta
+npm install
+npm run dev
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Abre la URL que muestra Vite (normalmente http://localhost:5173). Para generar el build: `npm run build`.
+
+## Estructura de carpetas
+
+```
+encuesta/
+├── index.html
+├── package.json
+└── src/
+    ├── main.jsx
+    ├── App.jsx                     # compone las 3 pantallas, cada una dentro de un Panel
+    ├── index.css
+    ├── data/
+    │   └── questions.js            # preguntas de prueba (kit oficial)
+    ├── utils/
+    │   └── formatProgress.js       # función pura: "Pregunta X de Y"
+    └── components/
+        ├── Header.jsx              # sin props
+        ├── Footer.jsx              # sin props
+        ├── Panel.jsx               # id, title, children
+        ├── RegisterForm.jsx        # sin props
+        ├── QuestionCard.jsx        # question, number, total, children
+        ├── ChoiceOption.jsx        # questionId, option
+        ├── TextAnswer.jsx          # questionId
+        └── AdminQuestionForm.jsx   # sin props
+```
+
+Los componentes no importan `questions`: los datos llegan solo por props desde `App.jsx`.
+
+## Declaración de uso de IA
+
+Usé Claude (Anthropic) como asistente para generar y revisar el código de este laboratorio. Revisé el resultado y entiendo cada componente: qué props recibe, cómo se compone con `children` y por qué cada campo tiene su etiqueta y nombre accesible.
